@@ -1,42 +1,42 @@
+import array
+import array as pyarray
 import os
 import sys
-import array
-import torch
+from collections import defaultdict
 from copy import copy
-import array as pyarray
-from pathlib import Path
-from threading import Thread
 from functools import partial
 from itertools import chain, islice
-from collections import defaultdict
+from pathlib import Path
+from threading import Thread
 
-import pysam
 import numpy as np
-from tqdm import tqdm
+import pysam
+import torch
 from pod5 import DatasetReader
+from tqdm import tqdm
 
-from remora import constants, log, RemoraError, __version__
+from remora import RemoraError, __version__, constants, log
 from remora.data_chunks import CoreRemoraDataset, DatasetMetadata
 from remora.io import (
+    DuplexPairsBuilder,
+    DuplexRead,
     ReadIndexedBam,
+    extract_alignments,
     get_read_ids,
     iter_signal,
-    extract_alignments,
-    DuplexRead,
-    DuplexPairsBuilder,
 )
 from remora.util import (
-    _queue_iter,
-    _put_item,
-    MultitaskMap,
     BackgroundIter,
-    NamedQueue,
-    NamedMPQueue,
-    format_mm_ml_tags,
-    softmax_axis1,
     Motif,
-    revcomp,
+    MultitaskMap,
+    NamedMPQueue,
+    NamedQueue,
+    _put_item,
+    _queue_iter,
+    format_mm_ml_tags,
     human_format,
+    revcomp,
+    softmax_axis1,
 )
 
 LOGGER = log.get_logger()
@@ -84,7 +84,7 @@ def prepare_reads(read_errs, models_metadata, ref_anchored, drop_move_tag=True):
             io_read.prune(drop_move_tag=drop_move_tag)
             out_read_errs.append((io_read, None, err))
             continue
-        drop_tags = set((("MM", "ML", "MN")))
+        drop_tags = set(("MM", "ML", "MN"))
         if drop_move_tag:
             drop_tags.add("mv")
         if ref_anchored:
@@ -802,12 +802,18 @@ class DuplexReadModCaller:
         )
 
         if duplex_read.is_reverse_mapped:
-            (template_positions, template_probs), (
-                complement_positions,
-                complement_probs,
-            ) = (complement_positions, complement_probs), (
-                template_positions,
-                template_probs,
+            (
+                (template_positions, template_probs),
+                (
+                    complement_positions,
+                    complement_probs,
+                ),
+            ) = (
+                (complement_positions, complement_probs),
+                (
+                    template_positions,
+                    template_probs,
+                ),
             )
 
         complement_positions_duplex_orientation = (
@@ -984,7 +990,7 @@ def infer_duplex(
     if simplex_bam_index.num_records == 0:
         LOGGER.info("No records found in simplex BAM file.")
         sys.exit()
-    with open(pairs_path, "r") as fh:
+    with open(pairs_path) as fh:
         pairs = [tuple(line.split()) for line in fh]
     valid_pairs, num_valid_reads = check_simplex_alignments(
         simplex_index=simplex_bam_index,

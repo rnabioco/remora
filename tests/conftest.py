@@ -58,7 +58,7 @@ def make_template_and_complement_reads(
 
 def make_pairs_lut(pairs_path):
     lut = dict()
-    with open(pairs_path, "r") as fh:
+    with open(pairs_path) as fh:
         seen_header = False
         for line in fh:
             if not seen_header:

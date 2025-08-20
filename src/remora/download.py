@@ -3,7 +3,7 @@ import os
 import requests
 from tqdm import tqdm
 
-from remora import log, RemoraError
+from remora import RemoraError, log
 
 LOGGER = log.get_logger()
 

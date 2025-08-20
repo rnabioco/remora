@@ -1,5 +1,5 @@
-from itertools import product
 from dataclasses import dataclass, field
+from itertools import product
 
 import numpy as np
 import polars as pl
@@ -7,20 +7,20 @@ from scipy import stats
 
 from remora import RemoraError, log
 from remora.constants import (
+    DEFAULT_REFINE_ALGO,
     DEFAULT_REFINE_HBW,
     DEFAULT_REFINE_SHORT_DWELL_PARAMS,
-    DEFAULT_REFINE_ALGO,
-    REFINE_ALGO_DWELL_PEN_NAME,
-    ROUGH_RESCALE_METHODS,
-    ROUGH_RESCALE_LEAST_SQUARES,
-    ROUGH_RESCALE_THEIL_SEN,
-    MAX_POINTS_FOR_THEIL_SEN,
     DEFAULT_ROUGH_RESCALE_METHOD,
+    MAX_POINTS_FOR_THEIL_SEN,
+    REFINE_ALGO_DWELL_PEN_NAME,
+    ROUGH_RESCALE_LEAST_SQUARES,
+    ROUGH_RESCALE_METHODS,
+    ROUGH_RESCALE_THEIL_SEN,
 )
 from remora.refine_signal_map_core import (
-    seq_banded_dp,
-    extract_levels,
     adjust_seq_band,
+    extract_levels,
+    seq_banded_dp,
 )
 
 LOGGER = log.get_logger()
@@ -253,7 +253,7 @@ class SigMapRefiner:
             raise RemoraError(
                 "K-mer table contains fewer entries "
                 f"({len(self.str_kmer_levels)}) than expected "
-                f"({4 ** self.kmer_len})"
+                f"({4**self.kmer_len})"
             )
 
     def determine_dominant_pos(self):

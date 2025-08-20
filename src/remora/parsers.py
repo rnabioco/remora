@@ -10,14 +10,13 @@ run commands to avoid loading all modules when a user simply wants the help
 string.
 """
 
+import argparse
+import atexit
 import os
 import sys
-import atexit
-import argparse
 from pathlib import Path
 
-from remora import constants
-from remora import log, RemoraError
+from remora import RemoraError, constants, log
 
 LOGGER = log.get_logger()
 
@@ -282,9 +281,9 @@ def register_dataset_prepare(parser):
 
 def run_dataset_prepare(args):
     from remora.io import parse_bed
-    from remora.refine_signal_map import SigMapRefiner
     from remora.prepare_train_data import extract_chunk_dataset
-    from remora.util import Motif, prepare_out_dir, parse_picoamps
+    from remora.refine_signal_map import SigMapRefiner
+    from remora.util import Motif, parse_picoamps, prepare_out_dir
 
     prepare_out_dir(args.output_path, args.overwrite)
     if args.mod_base is None and not args.mod_base_control:
@@ -517,9 +516,9 @@ def register_dataset_prepare_basecall(parser):
 
 
 def run_dataset_prepare_basecall(args):
-    from remora.refine_signal_map import SigMapRefiner
-    from remora.util import prepare_out_dir, parse_picoamps
     from remora.prepare_train_data import extract_basecall_chunk_dataset
+    from remora.refine_signal_map import SigMapRefiner
+    from remora.util import parse_picoamps, prepare_out_dir
 
     prepare_out_dir(args.output_path, args.overwrite)
 
@@ -641,7 +640,7 @@ def run_dataset_make_config(args):
 
     import numpy as np
 
-    from remora.data_chunks import load_dataset, RemoraDataset
+    from remora.data_chunks import RemoraDataset, load_dataset
 
     if args.log_filename is not None:
         log.init_logger(args.log_filename)
@@ -735,11 +734,11 @@ def run_dataset_merge(args):
     from tqdm import tqdm
 
     from remora.data_chunks import (
-        compute_best_split,
-        extract_core_dataset_paths,
+        DATASET_VERSION,
         CoreRemoraDataset,
         RemoraDataset,
-        DATASET_VERSION,
+        compute_best_split,
+        extract_core_dataset_paths,
     )
     from remora.util import prepare_out_dir
 
@@ -852,8 +851,8 @@ def register_dataset_head(parser):
 def run_dataset_head(args):
     from tqdm import tqdm
 
-    from remora.util import prepare_out_dir
     from remora.data_chunks import CoreRemoraDataset
+    from remora.util import prepare_out_dir
 
     prepare_out_dir(args.out_path, args.overwrite)
     in_ds = CoreRemoraDataset(
@@ -934,12 +933,12 @@ def run_dataset_copy(args):
     import json
     import shutil
 
-    from remora.util import prepare_out_dir
     from remora.data_chunks import (
-        load_dataset,
         CoreRemoraDataset,
         RemoraDataset,
+        load_dataset,
     )
+    from remora.util import prepare_out_dir
 
     out_dir = Path(args.out_path)
     prepare_out_dir(args.out_path, args.overwrite)
@@ -1037,9 +1036,9 @@ def run_dataset_make_filter(args):
 
     from remora import log, util
     from remora.data_chunks import (
-        load_dataset,
         CoreRemoraDataset,
         DatasetFilters,
+        load_dataset,
     )
 
     def open_filter_file(path):
@@ -1352,7 +1351,7 @@ def run_model_train(args):
     prepare_out_dir(args.output_path, args.overwrite)
     PROF_TRAIN_FN = os.getenv("REMORA_TRAIN_PROFILE_FILE")
     if PROF_TRAIN_FN is not None:
-        from torch.profiler import profile, ProfilerActivity
+        from torch.profiler import ProfilerActivity, profile
 
         train_model_wrapper = train_model
 
@@ -1505,9 +1504,9 @@ def register_model_export(parser):
 def run_model_export(args):
     from remora.model_util import (
         continue_from_checkpoint,
-        load_torchscript_model,
         export_model_dorado,
         export_model_torchscript,
+        load_torchscript_model,
     )
 
     LOGGER.info("Loading model")
@@ -1956,8 +1955,8 @@ def check_models(models):
 def run_infer_from_pod5_and_bam(args):
     import torch
 
-    from remora.model_util import load_model
     from remora.inference import infer_from_pod5_and_bam
+    from remora.model_util import load_model
 
     if args.log_filename is not None:
         log.init_logger(args.log_filename)
@@ -1990,8 +1989,8 @@ def run_infer_from_pod5_and_bam(args):
 def run_infer_from_pod5_and_bam_duplex(args):
     import torch
 
-    from remora.model_util import load_model
     from remora.inference import infer_duplex
+    from remora.model_util import load_model
 
     if args.log_filename is not None:
         log.init_logger(args.log_filename)
@@ -2265,10 +2264,10 @@ def register_validate_from_remora_dataset(parser):
 def run_validate_from_remora_dataset(args):
     import torch
 
-    from remora.util import parse_device
-    from remora.model_util import load_model
-    from remora.validate import ValidationLogger
     from remora.data_chunks import load_dataset
+    from remora.model_util import load_model
+    from remora.util import parse_device
+    from remora.validate import ValidationLogger
 
     if args.log_filename is not None:
         log.init_logger(args.log_filename)
@@ -2462,11 +2461,11 @@ def register_plot_ref_region(parser):
 
 
 def run_plot_ref_region(args):
-    import pysam
     import plotnine as p9
+    import pysam
     from pod5 import DatasetReader
 
-    from remora import log, io, refine_signal_map
+    from remora import io, log, refine_signal_map
 
     p9.theme_set(p9.theme_minimal() + p9.theme(figure_size=(8, 3)))
 
@@ -2636,10 +2635,10 @@ def register_estimate_kmer_levels(parser):
 def run_estimate_kmer_levels(args):
     from itertools import product
 
-    import pysam
     import numpy as np
+    import pysam
 
-    from remora import log, io, refine_signal_map
+    from remora import io, log, refine_signal_map
 
     if args.log_filename is not None:
         log.init_logger(args.log_filename)

@@ -1,12 +1,12 @@
 import argparse
 from collections import defaultdict
 
-import pysam
 import numpy as np
+import pysam
 from tqdm import tqdm
 
-from remora.util import format_mm_ml_tags
 from remora.inference import mods_tags_to_str
+from remora.util import format_mm_ml_tags
 
 
 def collapse_label(read, alphabet, valid_indices, new_alphabet):

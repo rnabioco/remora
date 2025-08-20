@@ -1,22 +1,21 @@
-import sys
 import argparse
 import multiprocessing as mp
+import sys
 
+import matplotlib
 import numpy as np
 
 from remora import constants
-from remora.util import queue_iter
-from remora.refine_signal_map import SigMapRefiner
 from remora.prepare_train_data import fill_reads_q
-
-import matplotlib
+from remora.refine_signal_map import SigMapRefiner
+from remora.util import queue_iter
 
 if True:
     # Agg appears to be the most robust backend when only saving plots.
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
 import seaborn as sns
+from matplotlib.backends.backend_pdf import PdfPages
 
 SEQ_COLS = {
     0: "#00CC00",

@@ -1,20 +1,20 @@
-import re
-import os
-import json
-import hashlib
-import operator
 import dataclasses
-from glob import glob
+import hashlib
+import json
+import operator
+import os
+import re
 from copy import deepcopy
+from glob import glob
 
-import torch
 import numpy as np
-from tqdm import tqdm
+import torch
 from torch.utils.data import IterableDataset
+from tqdm import tqdm
 
-from remora.refine_signal_map import SigMapRefiner
+from remora import RemoraError, constants, encoded_kmers, log, util
 from remora.data_chunks_core import trim_sb_chunk_context_core
-from remora import constants, log, RemoraError, util, encoded_kmers
+from remora.refine_signal_map import SigMapRefiner
 
 LOGGER = log.get_logger()
 
@@ -1668,9 +1668,9 @@ class CoreRemoraDataset:
                 )
                 # TODO remove this and have additional local labels added to
                 # the end. Need to consider actual use cases
-                assert all(
-                    mb in md_val for mb in self.metadata.mod_bases
-                ), "Cannot remove modified base"
+                assert all(mb in md_val for mb in self.metadata.mod_bases), (
+                    "Cannot remove modified base"
+                )
                 if (
                     self.metadata.mod_bases
                     != md_val[: len(self.metadata.mod_bases)]
@@ -1761,7 +1761,7 @@ class CoreRemoraDataset:
         # checked. Note this would require refactoring checks out of
         # load_metadata to use here as well
         md = dict(
-            (
+
                 (md_key, getattr(other.metadata, md_key))
                 for md_key in (
                     "mod_bases",
@@ -1769,7 +1769,7 @@ class CoreRemoraDataset:
                     "kmer_context_bases",
                     "chunk_context",
                 )
-            )
+
         )
         if len(md) > 0:
             # keep start and end at set values
@@ -1890,17 +1890,17 @@ class CoreRemoraDataset:
         assert self.mode in "rw", "mode must be 'r' or 'w'"
         if self.data_path is None:
             assert self.mode == "w", "In-memory dataset must have mode='w'"
-            assert isinstance(
-                self.metadata, DatasetMetadata
-            ), "Must provide metadata for in-memory dataset"
+            assert isinstance(self.metadata, DatasetMetadata), (
+                "Must provide metadata for in-memory dataset"
+            )
             self.allocate_arrays()
         elif self.mode == "r":
             self.data_path = util.resolve_path(self.data_path)
             self.load_metadata()
         else:
-            assert isinstance(
-                self.metadata, DatasetMetadata
-            ), "Must provide metadata for new dataset"
+            assert isinstance(self.metadata, DatasetMetadata), (
+                "Must provide metadata for new dataset"
+            )
             self.data_path = util.resolve_path(self.data_path)
             self.allocate_arrays()
             self.write_metadata()
@@ -3149,7 +3149,7 @@ class RemoraDataset(IterableDataset):
             )
         if not self.is_modbase_dataset:
             summ_strs = [
-                f"{ds_chunks_per_epoch/ds.size:10.4%}\t"
+                f"{ds_chunks_per_epoch / ds.size:10.4%}\t"
                 f"{ds_chunks_per_epoch:,.1f}\t"
                 f"{ds.size:,}\t"
                 f"{pr:8.2%}"
@@ -3197,7 +3197,7 @@ class RemoraDataset(IterableDataset):
             for ds_lc in dss_lab_counts
         ]
         summ_strs = [
-            f"{ds_chunks_per_epoch/ds.size:10.4%}\t"
+            f"{ds_chunks_per_epoch / ds.size:10.4%}\t"
             f"{b_lab_cols}\t"
             f"{ds_chunks_per_epoch:,.1f}\t"
             f"{ds.size:,}\t"
@@ -3214,10 +3214,10 @@ class RemoraDataset(IterableDataset):
             )
         ]
         b_labels_header = "\t".join(
-            (f"batch_{lab}" for lab in self.metadata.modbase_labels)
+            f"batch_{lab}" for lab in self.metadata.modbase_labels
         )
         ds_labels_header = "\t".join(
-            (f"dataset_{lab}" for lab in self.metadata.modbase_labels)
+            f"dataset_{lab}" for lab in self.metadata.modbase_labels
         )
         return (
             f"percent_of_dataset_per_epoch\t{b_labels_header}\t"

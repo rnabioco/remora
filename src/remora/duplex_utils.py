@@ -1,6 +1,6 @@
 from collections import deque
-from typing import List, Tuple
 from dataclasses import dataclass
+from typing import List, Tuple
 
 import parasail
 from numpy import typing as npt
@@ -72,12 +72,12 @@ def parasail_align(*, query, ref) -> PairwiseAlignment:
     alignment_result = parasail.sg_qx_trace_scan_32(
         query, ref, 10, 2, parasail.dnafull
     )
-    assert alignment_result.len_ref == len(
-        ref
-    ), "alignment reference length is discordant with reference"
-    assert alignment_result.len_query == len(
-        query
-    ), "alignment query length is discordant with query"
+    assert alignment_result.len_ref == len(ref), (
+        "alignment reference length is discordant with reference"
+    )
+    assert alignment_result.len_query == len(query), (
+        "alignment query length is discordant with query"
+    )
     assert alignment_result.end_ref == len(ref) - 1, "end_ref is not the end"
 
     try:

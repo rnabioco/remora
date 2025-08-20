@@ -1,15 +1,14 @@
+import argparse
+import base64
+import json
 import os
 import sys
-import json
-import base64
-import argparse
 
-import torch
 import numpy as np
+import torch
 from torch.nn.utils.fusion import fuse_conv_bn_eval
 
 from remora.model_util import continue_from_checkpoint, load_torchscript_model
-
 
 OPTYPE_RENAMES = {
     "Conv": "convolution",

@@ -1,20 +1,20 @@
-import os
-import json
-import toml
 import datetime
 import importlib
-from os.path import isfile
+import json
+import os
 from dataclasses import dataclass
+from os.path import isfile
 
-import torch
 import numpy as np
 import polars as pl
+import toml
+import torch
 from torch import nn
 from torch.nn.utils.fusion import fuse_conv_bn_eval
 
 import remora
+from remora import RemoraError, constants, log
 from remora.download import ModelDownload
-from remora import log, RemoraError, constants
 from remora.refine_signal_map import SigMapRefiner
 
 try:

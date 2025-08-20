@@ -1,26 +1,26 @@
-import os
-import re
-import toml
 import array
-import queue
+import multiprocessing as mp
+import os
 import platform
+import queue
+import re
 import traceback
 from abc import ABC
-from time import sleep
+from collections import namedtuple
+from dataclasses import dataclass
+from datetime import datetime
+from itertools import product
+from os.path import expanduser, realpath
 from pathlib import Path
 from shutil import rmtree
-import multiprocessing as mp
 from threading import Thread
-from itertools import product
-from datetime import datetime
-from dataclasses import dataclass
-from collections import namedtuple
-from os.path import realpath, expanduser
+from time import sleep
 
-import torch
 import numpy as np
+import toml
+import torch
 
-from remora import log, RemoraError
+from remora import RemoraError, log
 
 LOGGER = log.get_logger()
 
@@ -85,7 +85,7 @@ def prepare_out_dir(out_dir, overwrite):
 
 
 def human_format(num):
-    num = float("{:.3g}".format(num))
+    num = float(f"{num:.3g}")
     mag = 0
     while num >= 1000:
         mag += 1
@@ -266,11 +266,11 @@ class Motif:
     def pattern(self):
         """Python regex for matching a string with the motif"""
         ambig_pat_str = "".join(
-            "[{}]".format(SINGLE_LETTER_CODE[letter])
+            f"[{SINGLE_LETTER_CODE[letter]}]"
             for letter in self.raw_motif
         )
         # add lookahead group to serach for overlapping motif hits
-        return re.compile("(?=({}))".format(ambig_pat_str))
+        return re.compile(f"(?=({ambig_pat_str}))")
 
     @property
     def int_pattern(self):
@@ -345,8 +345,7 @@ class Motif:
         ):
             return False
         trim_other_raw_motif = other.raw_motif[
-            other.focus_pos
-            - self.focus_pos : other.focus_pos
+            other.focus_pos - self.focus_pos : other.focus_pos
             + self.num_bases_after_focus
             + 1
         ]

@@ -1,25 +1,25 @@
 import os
-import re
 import random
-from pathlib import Path
-from typing import Callable
+import re
+from collections import defaultdict
 from copy import copy, deepcopy
 from dataclasses import dataclass
-from collections import defaultdict
-from itertools import chain, product
 from functools import cached_property
+from itertools import chain, product
+from pathlib import Path
+from typing import Callable
 
-import pysam
 import numpy as np
-import polars as pl
 import plotnine as p9
-from tqdm import tqdm
+import polars as pl
+import pysam
 from pod5 import DatasetReader
 from pysam import AlignedSegment
+from tqdm import tqdm
 
-from remora.metrics import METRIC_FUNCS
+from remora import RemoraError, data_chunks, duplex_utils, log, util
 from remora.constants import PA_TO_NORM_SCALING_FACTOR
-from remora import log, util, data_chunks, duplex_utils, RemoraError
+from remora.metrics import METRIC_FUNCS
 
 LOGGER = log.get_logger()
 

@@ -1,18 +1,17 @@
-import os
-import json
 import atexit
+import json
+import os
 from collections import defaultdict, namedtuple
 
-import torch
-import pysam
 import numpy as np
-from tqdm import tqdm
+import pysam
+import torch
 from sklearn.metrics import confusion_matrix
+from tqdm import tqdm
 
-from remora.io import parse_mods_bed
-from remora.util import softmax_axis1, revcomp
 from remora import RemoraError, constants, log
-
+from remora.io import parse_mods_bed
+from remora.util import revcomp, softmax_axis1
 
 LOGGER = log.get_logger()
 VAL_METRICS = namedtuple(

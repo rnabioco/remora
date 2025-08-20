@@ -3,9 +3,8 @@ import argparse
 import numpy as np
 
 from remora import util
-from remora.refine_signal_map import SigMapRefiner
 from remora.data_chunks import CoreRemoraDataset, DatasetMetadata
-
+from remora.refine_signal_map import SigMapRefiner
 
 ARR_CONV = {
     "sig_tensor": "signal",

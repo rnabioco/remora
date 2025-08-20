@@ -1,17 +1,17 @@
-import os
 import argparse
+import os
 import warnings
 
 from remora import __version__
 
 # from remora.common import logging
 from remora.parsers import (
-    register_dataset,
-    register_model,
-    register_infer,
-    register_validate,
-    register_analyze,
     SubcommandHelpFormatter,
+    register_analyze,
+    register_dataset,
+    register_infer,
+    register_model,
+    register_validate,
 )
 
 # filter warnings about GPU on environments without a GPU
@@ -43,7 +43,7 @@ def run():
         "-v",
         "--version",
         action="version",
-        version="Remora version: {}".format(__version__),
+        version=f"Remora version: {__version__}",
         help="Show Remora version and exit.",
     )
     parser.set_defaults(func=lambda x: parser.print_help())

@@ -1,6 +1,6 @@
 import sys
-from setuptools import setup, Extension
 
+from setuptools import Extension, setup
 
 extra_compile_args = ["-std=c99"]
 if sys.platform == "darwin":

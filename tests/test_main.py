@@ -1,12 +1,12 @@
-""" Test main module.
-"""
+"""Test main module."""
+
 from pathlib import Path
 from subprocess import check_call
 
 import pysam
 import pytest
 
-from remora.data_chunks import RemoraDataset, CoreRemoraDataset
+from remora.data_chunks import CoreRemoraDataset, RemoraDataset
 
 pytestmark = pytest.mark.main
 

@@ -1,13 +1,19 @@
+import numpy as np
 import pysam
 import pytest
-import numpy as np
 
 from remora import (
-    model_util,
-    inference as infer,
     data_chunks as DC,
-    util,
+)
+from remora import (
     duplex_utils as DU,
+)
+from remora import (
+    inference as infer,
+)
+from remora import (
+    model_util,
+    util,
 )
 
 
@@ -65,9 +71,9 @@ def test_duplex_alignment_to_signal_mapping_at_5prime_end():
     simplex_to_duplex_mapping = DU.map_simplex_to_duplex(
         simplex_seq=simplex, duplex_seq=duplex
     )
-    assert (
-        simplex_to_duplex_mapping.trimmed_duplex_seq == duplex
-    ), "should not trim duplex read"
+    assert simplex_to_duplex_mapping.trimmed_duplex_seq == duplex, (
+        "should not trim duplex read"
+    )
     assert simplex_to_duplex_mapping.duplex_offset == 0
     assert np.all(
         simplex_to_duplex_mapping.duplex_to_simplex_mapping
@@ -93,9 +99,9 @@ def test_duplex_alignment_to_signal_mapping_at_5prime_end():
     simplex_to_duplex_mapping = DU.map_simplex_to_duplex(
         simplex_seq=simplex, duplex_seq=duplex
     )
-    assert (
-        simplex_to_duplex_mapping.trimmed_duplex_seq == "ACGTACGTACG"
-    ), "first 5 bases should be removed"
+    assert simplex_to_duplex_mapping.trimmed_duplex_seq == "ACGTACGTACG", (
+        "first 5 bases should be removed"
+    )
     assert simplex_to_duplex_mapping.duplex_offset == 5
     assert np.all(
         simplex_to_duplex_mapping.duplex_to_simplex_mapping

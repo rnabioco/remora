@@ -1,26 +1,26 @@
 import os
 import sys
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
-import pod5
 import numpy as np
+import pod5
 from tqdm import tqdm
 
-from remora import log, RemoraError, constants
-from remora.util import MultitaskMap, BackgroundIter
-from remora.io import (
-    ReadIndexedBam,
-    get_read_ids,
-    iter_signal,
-    extract_alignments,
-)
+from remora import RemoraError, constants, log
 from remora.data_chunks import (
+    CoreRemoraDataset,
     DatasetMetadata,
     RemoraRead,
-    CoreRemoraDataset,
     compute_ref_to_signal,
 )
+from remora.io import (
+    ReadIndexedBam,
+    extract_alignments,
+    get_read_ids,
+    iter_signal,
+)
+from remora.util import BackgroundIter, MultitaskMap
 
 LOGGER = log.get_logger()
 
@@ -49,11 +49,11 @@ def extract_chunks(
             read_chunks.append((None, err))
             continue
         if not io_read.is_mapped:
-            read_chunks.append(((None, "Unmapped read")))
+            read_chunks.append((None, "Unmapped read"))
             continue
         if io_read.ref_seq is None:
             read_chunks.append(
-                ((None, "No reference sequence (unmapped or missing MD tag)"))
+                (None, "No reference sequence (unmapped or missing MD tag)")
             )
             continue
         if basecall_anchor:
@@ -313,7 +313,7 @@ def extract_basecall_chunks(
             continue
         if io_read.ref_seq is None:
             read_chunks.append(
-                ((None, "No reference sequence (unmapped or missing MD tag)"))
+                (None, "No reference sequence (unmapped or missing MD tag)")
             )
             continue
         if basecall_anchor:

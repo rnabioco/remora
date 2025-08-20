@@ -1,26 +1,26 @@
-import os
-import json
 import atexit
-from shutil import copyfile
+import json
+import os
 from itertools import islice
+from shutil import copyfile
 
-import torch
 import numpy as np
-from tqdm import tqdm
+import torch
 from thop import profile
 from torch.utils.data import DataLoader
+from tqdm import tqdm
 
-from remora.data_chunks import (
-    load_dataset,
-    dataloader_worker_init,
-)
 from remora import (
-    constants,
-    util,
-    log,
     RemoraError,
+    constants,
+    log,
     model_util,
+    util,
     validate,
+)
+from remora.data_chunks import (
+    dataloader_worker_init,
+    load_dataset,
 )
 
 LOGGER = log.get_logger()
@@ -334,7 +334,7 @@ def train_model(
         model, inputs=(test_input_sig, test_input_seq), verbose=False
     )
     LOGGER.info(
-        f"Params (k) {params / (1000):.2f} | MACs (M) {macs / (1000 ** 2):.2f}"
+        f"Params (k) {params / (1000):.2f} | MACs (M) {macs / (1000**2):.2f}"
     )
 
     LOGGER.info("Preparing training settings")
@@ -421,7 +421,7 @@ def train_model(
         dynamic_ncols=True,
         position=1,
         leave=True,
-        bar_format="{desc}: {percentage:3.0f}%|{bar}| " "{n_fmt}/{total_fmt}",
+        bar_format="{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt}",
         disable=os.environ.get("LOG_SAFE", False),
     )
     ebar.set_postfix(
